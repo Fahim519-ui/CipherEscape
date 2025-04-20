@@ -2,6 +2,9 @@
 #include <iostream>
 #include <string>
 #include <windows.h>
+#include<chrono>
+#include<vector>
+
 
 using namespace std;
 
@@ -24,7 +27,11 @@ enum ConsoleColors {
     light_yellow,   // 14
     white           // 15
 };
+struct Userinfo{   // user data
+    string Username;
+    int Userscore;
 
+};
 // Function declarations
 int DrawMenu();
 void PrintMenuItems(int x, int y);
@@ -32,3 +39,5 @@ void DrawBox(int style, int x, int y, int width, int height, int bg_color, int f
     int shadow_type = 0, int shadow_bg = 0, int shadow_fg = 0);
 void SetTextColor(int text_color = 7, int bg_color = 0);
 void SetCursorPosition(int x, int y);
+void PrintUserinfo(int x, int y);
+Userinfo DrawUserinfo();//get user data

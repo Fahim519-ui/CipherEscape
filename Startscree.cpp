@@ -9,6 +9,7 @@ void SetCursorPosition(int x, int y) {    //set where will the text be printed
     SetConsoleCursorPosition(console, cursorPos);
 }
 
+
 void SetTextColor(int text_color, int bg_color) {
     int color_total = (text_color + (bg_color * 16));
     SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), color_total);
@@ -62,14 +63,13 @@ void DrawBox(int style, int x, int y, int width, int height, int bg_color, int f
 void PrintMenuItems(int x, int y) {
     const string menu_items[] = {
         "==Main Menu==",
-        "1. ",
+        "1. User info",
         "2. ",
         "3. ",
         "4. ",
         "5. Save",
         "6. Save and Exit",
         "7. Exit",
-        " ",
         "Press a choice between the range [1-7]"
     };
 
@@ -84,7 +84,7 @@ void PrintMenuItems(int x, int y) {
     // Print menu items
     SetCursorPosition(x, y);
     cout << menu_items[0];
-    for (int i = 1; i < 10; i++) {
+    for (int i = 1; i < 9; i++) {
         SetCursorPosition(x, y + i);
         cout << menu_items[i];
     }
@@ -93,23 +93,22 @@ void PrintMenuItems(int x, int y) {
 int DrawMenu() {
     const string menu_items[] = {
         "==Main Menu==",
-        "1. ",
+        "1. User info",
         "2. ",
         "3. ",
         "4. ",
         "5. Save",
         "6. Save and Exit",
         "7. Exit",
-        " ",
         "Press a choice between the range [1-7]"
     };
     DrawBox(1, 1, 1, 118, 28, black, light_red);
 	int menu_width = 0;
 
-    for (int x = 0; x < 10; x++)
+    for (int a = 0; a < 9; a++)
     {
-        if (menu_items[x].length() > menu_width)
-            menu_width = menu_items[x].length(); // Find length of longest line
+        if (menu_items[a].length() > menu_width)
+            menu_width = menu_items[a].length(); // Find length of longest line
     }
     int menu_x = (120 - menu_width) / 2;
 
@@ -121,27 +120,113 @@ int DrawMenu() {
 
     // Get user input
     int choice;
-    do {
-        SetTextColor(black, light_gray);
-        SetCursorPosition(52, 20);
-        cout << "Enter choice:  \b";
-        cin >> choice;
-    } while (choice < 1 || choice > 7);
-
-    // Handle user choice
-    SetCursorPosition(45, 22);
-    if (choice == 7) {
-        cout << "Good-bye for now!!";
-        system("cls");
-        SetTextColor(black, light_red);
-        SetCursorPosition(45, 22);
-        cout << "ready for new game";
-    }
-    else {
-        cout << "You chose option " << choice;
-    }
 
     SetTextColor(black, light_gray);
-    SetCursorPosition(5, 27);
+    SetCursorPosition(52, 20);
+    cout << "Enter choice:  \b";
+    cin >> choice;
+    SetCursorPosition(50, 27);
+    cout << "You chose option " << choice;
+    
+
+    SetTextColor(black, light_gray);
+    SetCursorPosition(50, 27);
+    Sleep(500);
     return choice;
+}
+
+void PrintUserinfo(int x, int y) {
+    const string menu_items[] = {
+        "==User Info==",
+        "1. Have data",
+        "2. New user",
+        "3. ",
+        "4. ",
+        "5. ",
+        "6. ",
+        "7. Exit",
+        "Press a choice between the range [1-7]"
+	};
+
+    // Find longest menu item for centering
+    size_t max_length = 0;
+    for (const auto& item : menu_items) {
+        if (item.length() > max_length) {
+            max_length = item.length();
+        }
+    }
+
+    // Print menu items
+    SetCursorPosition(x, y);
+    cout << menu_items[0];
+    for (int i = 1; i < 9; i++) {
+        SetCursorPosition(x, y + i);
+        cout << menu_items[i];
+    }
+}
+
+
+Userinfo DrawUserinfo()
+{
+	// Draw user info box
+	DrawBox(1, 1, 1, 118, 28, black, light_red);
+	int menu_width = 0;
+	const string menu_items[] = {
+		"==User Info==",
+		"1. Have data",
+		"2. New user",
+		"3. ",
+		"4. ",
+		"5. ",
+		"6. ",
+		"7. Exit",
+		"Press a choice between the range [1-7]"
+	};
+	for (int a = 0; a < 9; a++)
+	{
+		if (menu_items[a].length() > menu_width)
+			menu_width = menu_items[a].length(); // Find length of longest line
+	}
+	int menu_x = (120 - menu_width) / 2;
+	// Draw menu box with shadow
+	DrawBox(2, menu_x, 4, menu_width, 13, white, black, 1, light_gray, dark_gray);
+	// Print menu items centered
+    PrintUserinfo(menu_x + 2, 5);
+
+    Userinfo newUserinfo;
+	// Get user input
+    int choice;
+
+    SetTextColor(black, light_gray);
+    SetCursorPosition(52, 20);
+    cout << "Enter choice:  \b";
+    cin >> choice;
+    SetCursorPosition(50, 27);
+    cout << "You chose option " << choice;
+    Sleep(500);
+    if (choice == 1) {
+		// Load user data
+		SetTextColor(black, light_gray);
+		SetCursorPosition(50, 27);
+		cout << "Loading user data...";
+		Sleep(500);
+		// Load user data logic here
+	}
+    else if (choice == 2) {
+        // Create new user
+        SetTextColor(black, light_gray);
+        SetCursorPosition(50, 27);
+        cout << "Creating new user...";
+        Sleep(500);
+        // Create new user logic here
+    }
+    else {
+		// Invalid choice
+		SetTextColor(black, light_gray);
+		SetCursorPosition(50, 27);
+		cout << "Invalid choice. Please try again.";
+		Sleep(500);
+    }
+
+    return newUserinfo;
 }
