@@ -1,0 +1,236 @@
+//
+//  main.cpp
+//  gp 2113
+//
+//  Created by 范凌钧 on 2025/4/13.
+//
+
+#include <iostream>
+#include <vector>
+#include <ncurses.h>
+#include <chrono>
+#include <thread>
+#include <stdlib.h>
+#include <string>
+#include <cstdlib>
+using namespace std;
+
+// Constants for the game board
+const int width = 90;
+const int height = 45;
+const int aisle = 3;
+int pacmanX = 22, pacmanY = 61;
+const char wall = '+';
+const char key='$';
+const char rest = ' ';
+bool gameover = false;
+int keyleft=5;
+
+
+
+void initialMap(vector<vector<char> >& map) {
+    map.assign(height, vector<char>(width, rest));
+    for (int i = 0; i < 90; i++) {
+        map[0][i] = wall;
+        map[44][i] = wall;
+    }//revised
+    for (int i = 0; i < 44; i++) {
+        map[i][89] = wall;
+        map[i][0] = wall;
+    }//revised
+    for (int i = 4; i < 17; i++) {
+        if(i==7){
+            continue;
+        }
+        else{map[i][4] = wall;}
+    }//revised
+    for (int i = 20; i < 39; i++) {
+        map[i][4] = wall;
+    }//revised
+    for (int i = 42; i < 43; i++) {
+        map[i][4] = wall;
+    }//revised
+    for (int i = 4; i < 43; i++) {
+        map[4][i] = wall;
+    }
+    for (int i = 4; i < 44; i++) {
+        map[16][i] = wall;
+    }
+    for (int i = 47; i < 86; i++) {
+        if(i==56){
+            continue;
+        }
+        else{map[4][i] = wall;}
+    }
+    for (int i = 4; i < 17; i++) {
+        map[i][43] = wall;
+    }
+    for (int i = 4; i < 15; i++) {
+        map[i][47] = wall;
+    }
+    for (int i = 4; i < 15; i++) {
+        map[i][85] = wall;
+    }
+    for (int i = 0; i < 6; i++) {
+        map[14][80 + i] = wall;
+    }
+    map[22][85] = map[23][85] = map[24][85] = wall;
+    for (int i = 48; i < 80; i++) {
+        map[14][i] = wall;
+    }
+    for (int i = 4; i < 27; i++) {
+        map[20][i] = wall;
+    }
+    for (int i = 4; i < 27; i++) {
+        map[38][i] = wall;
+    }
+    for (int i = 4; i < 17; i++) {
+        map[42][i] = wall;
+    }
+    for (int i = 30; i < 54; i++) {
+        if(i==40){
+            continue;
+        }
+        else{map[20][i] = wall;}
+    }
+    for (int i = 21; i < 43; i++) {
+        if(i==36||i==35){
+            continue;
+        }
+        map[i][26] = wall;
+    }
+    for (int i = 21; i < 43; i++) {
+        map[i][30] = wall;
+    }
+    for (int i = 30; i < 54; i++) {
+        map[42][i] = wall;
+    }
+    for (int i = 21; i < 42; i++) {
+        map[i][53] = wall;
+    }
+    for (int i = 27; i < 38; i++) {
+        map[42][i] = wall;
+    }
+    for (int i = 5; i < 38; i++) {
+        map[42][i] = wall;
+    }
+    for (int i = 42; i > 32; i--) {
+        map[i][85] = wall;
+    }
+    for (int i = 42; i > 32; i--) {
+        map[i][57] = wall;
+    }
+    for (int i = 58; i < 85; i++) {
+        map[33][i] = wall;
+    }
+    for (int i = 17; i < 30; i++) {
+        if (i == 22) {
+            continue;
+        }
+        map[i][58] = wall;
+    }
+    for (int i = 17; i < 30; i++) {
+        map[i][63] = wall;
+    }
+    for (int i = 17; i < 30; i++) {
+        if (i == 25) {
+            continue;
+        }
+        map[i][68] = wall;
+    }
+    for (int i = 74; i < 84; i++) {
+        map[17][i] = wall;
+    }
+    for (int i = 74; i < 84; i++) {
+        map[22][i] = wall;
+    }
+    for (int i = 74; i < 84; i++) {
+        map[27][i] = wall;
+    }
+    map[pacmanX][pacmanY] = 'P';
+    map[28][40]='$';
+    map[14][35]='$';
+    srand(time(0));
+
+    int numkey=0;
+    while(numkey<3){
+        int keyx=rand()%40+1;
+        int keyy=rand()%80+1;
+        if(map[keyx][keyy]==' '){
+            map[keyx][keyy]='$';
+            numkey++;
+        }
+    }
+
+    }
+
+
+
+
+
+void drawMap( vector<vector<char> >& map) {
+    clear(); // Clear the screen using ncurses
+    for (int i = 0; i < height; i++) {
+        for (int j = 0; j < width; j++) {
+            mvaddch(i, j, map[i][j]); // Draw each character at position (i, j)
+        }
+    }
+    mvprintw(50,8,"%d $ left.",keyleft);
+    if(keyleft==0){
+        mvprintw(51,8,"Door is open");
+        map[21][84]='D';    }
+    refresh(); // Update the screen to show changes
+}
+
+void movePacman(vector<vector<char> >& map) {
+    int newX = pacmanX, newY = pacmanY;
+    int ch = getch();
+    switch (ch) {
+        case 'w': case 'W': newX--; break;
+        case 's': case 'S': newX++; break;
+        case 'a': case 'A': newY--; break;
+        case 'd': case 'D': newY++; break;
+        default: return;
+    }
+    if (map[newX][newY] != wall) {// Check for wall (using wall = '+', not '#')
+        if(map[newX][newY]=='$'){
+            map[pacmanX][pacmanY]=' ';
+            pacmanX=newX;
+            pacmanY=newY;
+            keyleft--;
+            map[pacmanX][pacmanY]='P';
+        }
+        if(map[newX][newY]=='D'){
+            gameover=true;
+        }
+        map[pacmanX][pacmanY] = ' ';
+        pacmanX = newX;
+        pacmanY = newY;
+        map[pacmanX][pacmanY] = 'P';
+        
+    }
+}
+
+
+int main() {
+    vector<vector<char> > map;
+    initialMap(map);
+
+    // Initialize ncurses before any drawing or input
+    initscr();
+    noecho();
+    cbreak();
+    timeout(0);
+    keypad(stdscr, TRUE);
+    curs_set(0);
+
+    while (!gameover) {
+        drawMap(map); // Redraw the map in each loop iteration
+        movePacman(map);
+        this_thread::sleep_for(chrono::milliseconds(10));
+    }
+
+    // Cleanup ncurses before exiting
+    endwin();
+    return 0;
+}
