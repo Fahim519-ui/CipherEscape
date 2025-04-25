@@ -25,7 +25,7 @@ int pacmanX = 22, pacmanY = 61;
 const char wall = '+';
 const char key='$';
 const char rest = ' '; // walkable space 
-const char door = 'D' //exit symbol
+const char door = 'D'; //exit symbol
 bool gameover = false;
 int keyleft=5;
 
