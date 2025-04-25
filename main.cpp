@@ -12,7 +12,6 @@ using namespace std;
 // Constants for the game board
 const int width = 90;
 const int height = 90;
-
 // Game board symbols
 const char wall = '+';
 const char rest = ' ';
