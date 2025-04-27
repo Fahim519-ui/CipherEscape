@@ -15,8 +15,7 @@ const int height = 90;
 // Game board symbols
 const char wall = '+';
 const char rest = ' ';
-
-
+const char GHOST = 'G';
 
 void initialMap(vector<vector<char>>& map){
     map.assign(height, vector<char>(width,rest));
