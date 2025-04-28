@@ -4,6 +4,7 @@
 #include <windows.h>
 #include<chrono>
 #include<vector>
+#include<fstream>
 
 
 using namespace std;
@@ -41,3 +42,5 @@ void SetTextColor(int text_color = 7, int bg_color = 0);
 void SetCursorPosition(int x, int y);
 void PrintUserinfo(int x, int y);
 Userinfo DrawUserinfo();//get user data
+vector<Userinfo> LoadUsers(const string& filename);
+void SaveUsers(const string& filename, const vector<Userinfo>& users);
