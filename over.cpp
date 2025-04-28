@@ -15,6 +15,7 @@
 #include <stdlib.h>
 #include <string>
 #include <cstdlib> // random number generation
+#include <algorithm>
 using namespace std;
 
 // Constants for the game board
@@ -26,6 +27,8 @@ const char wall = '+';
 const char key='$';
 const char rest = ' '; // walkable space 
 const char door = 'D'; //exit symbol
+const char ghost_char = 'G';
+// Game state 
 bool gameover = false;
 int keyleft=5;
 
