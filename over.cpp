@@ -40,7 +40,7 @@ struct Ghost {
     int x;
     int y;
     vector<pair<int, int>> path;
-    int currentTarget;
+    int current_target;
     char display;
     
     Ghost(vector<pair<int, int>> waypoints) {
@@ -260,6 +260,22 @@ void movePacman(vector<vector<char> >& map) {
         map[pacmanX][pacmanY] = 'P';
         
     }
+}
+// Ghost movement
+void MoveGhost(Ghost& ghost, vector<vector<char>>& map){
+    map[ghost.x][ghost.y] = REST;
+    auto target = ghost.path[ghost.current.currentTarget]
+    int dx = clamp(target.first - ghost.x, -1, 1);
+    int dy = clamp(target.second - ghost.y, -1, 1);
+
+    if (ValidPosition(ghost.x + dx, ghost.y+dy, map)){
+        ghost.x +=dx;
+        ghost.y += dy;
+    }
+    if (ghost.x == target.first && ghost.y == target.second){
+        ghost.current_target = (ghost.current_target + 1) % ghost.path.size();
+    }
+    map[ghost.x][ghost.y] = ghost.display;
 }
 
 
