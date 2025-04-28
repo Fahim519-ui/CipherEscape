@@ -30,7 +30,7 @@ const char door = 'D'; //exit symbol
 const char ghost_char = 'G';
 
 // Game state 
-int player1X = 22, player1Y = 61;
+int playerX = 22, playerY = 61;
 bool gameover = false;
 int keyleft=5;
 int score = 0; // scoring system
@@ -193,7 +193,30 @@ void initialMap(vector<vector<char> >& map) {
     }
     for (int i = 74; i < 84; i++) {
         map[27][i] = wall;
+    
+    // validate key placement
+    vector<pair<int, int>> forbidden = {{playerX, playerY}};
+    int keys_placed = 0;
+    while (keys_placed) < 3){
+        int x = rand() % 40+5, y=rand()% 80+5; // avoid edges
+        if (ValidPosition(x, y, map)){
+            none_of(forbidden.begin(), forbidden.end(), [x, y](auto p) { return abs(p.first - x) < 3 && abs(p.second -y)<3;} )){
+                map[x][y] = KEY;
+                forbidden.emplace_back(x, y);
+                keys_placed++;
+            }
+        }
+    // Ghost initialization
+    for (auto& ghost : ghosts){
+        if (!ValidPosition(ghost.x, ghost.y, map)){
+            ghost.x = playerX + 5;
+            ghost.y = playerY + 5;
+        }
+        map[ghost.x][ghost.y] = ghost.display;
     }
+    placedoor(map);
+    }
+
     map[pacmanX][pacmanY] = 'P';
     map[28][40]='$';
     map[14][35]='$';
@@ -209,11 +232,7 @@ void initialMap(vector<vector<char> >& map) {
         }
     }
 
-    }
-
-
-
-
+}
 
 void drawMap( vector<vector<char> >& map) {
     clear(); // Clear the screen using ncurses
@@ -242,6 +261,11 @@ void movePacman(vector<vector<char> >& map) {
     // boundary checks
     if (newX < 0 || newX >= height || newY < 0 || newY >= width){
         return; // ignore movement outisde the map
+    if (map[newX][newY] = KEY){
+        score +=100;
+        keysleft --;
+    }
+        
     }
     if (map[newX][newY] != wall) {// Check for wall (using wall = '+', not '#')
         if(map[newX][newY]=='$'){
@@ -257,8 +281,12 @@ void movePacman(vector<vector<char> >& map) {
         map[pacmanX][pacmanY] = ' ';
         pacmanX = newX;
         pacmanY = newY;
-        map[pacmanX][pacmanY] = 'P';
-        
+        map[pacmanX][pacmanY] = 'P';  
+    }
+    // score tracking 
+    if (map[newX][newY] == KEY){
+        score += 100;
+        keysleft --;
     }
 }
 // Ghost movement
@@ -297,9 +325,17 @@ int main() {
         movePacman(map); // handle input and movement
         
         this_thread::sleep_for(chrono::milliseconds(10)); // control game speed
+        // ghost movement
+        for (auto& ghost : ghosts){
+            MoveGhost(ghost, map);
+            if (Ghost.x == playerX && ghost.y == playerY){ // when ghost catches up with player game is over
+                gameover = true;     
+            }
+        }
     }
 
     // Cleanup ncurses before exiting
     endwin(); // end ncurses
+    cout << "Final Score: " << score << endl; //score display
     return 0;
 }
