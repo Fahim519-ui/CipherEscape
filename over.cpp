@@ -21,7 +21,6 @@ using namespace std;
 // Constants for the game board
 const int width = 90; //maze horizontal size 
 const int height = 45; //maze vertical size
-//const int aisle = 3; 
 int pacmanX = 22, pacmanY = 61;
 const char wall = '+';
 const char key='$';
