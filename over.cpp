@@ -35,8 +35,43 @@ bool gameover = false;
 int keyleft=5;
 int score = 0; // scoring system
 
+// Ghost system structure 
+struct Ghost {
+    int x;
+    int y;
+    vector<pair<int, int>> path;
+    int currentTarget;
+    char display;
+    
+    Ghost(vector<pair<int, int>> waypoints) {
+        path = waypoints;
+        x = path[0].first;
+        y = path[0].second;
+    }
+};
 
-// Initialize game map with walls and items
+vector <Ghost> ghosts = {
+Ghost({{17, 25}, {17, 83}, {22, 83}, {22, 75}}, 'G') // Horizontal movement
+Ghost({{27, 75}, {27, 83}, {32, 83}, {32, 75}}, 'H') // Vertical movement
+
+};
+
+// MAP INITIALIZATION 
+bool ValidPosition(int x, int y, const vector<vector<char>>& map){
+    return x >= 0 && x < height &&
+        y >= 0 && y < width &&
+        map[x][y] == REST;
+}
+void placedoor(vector<vector<char>>& map){ // secure door placememnt
+    for (int r= 20; r < 25; r++){
+        for (int c = 80; c< 88; c++){
+            if (ValidPosition(r, c, map)){
+                map[r][c] = door;
+                return;
+            }
+        }
+    }
+}
 void initialMap(vector<vector<char> >& map) {
     // create empty map filled with spaces 
     map.assign(height, vector<char>(width, rest));
