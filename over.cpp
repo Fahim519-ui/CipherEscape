@@ -28,9 +28,12 @@ const char key='$';
 const char rest = ' '; // walkable space 
 const char door = 'D'; //exit symbol
 const char ghost_char = 'G';
+
 // Game state 
+int player1X = 22, player1Y = 61;
 bool gameover = false;
 int keyleft=5;
+int score = 0; // scoring system
 
 
 // Initialize game map with walls and items
