@@ -322,18 +322,14 @@ int main() {
     while (!gameover) {
         drawMap(map); // Redraw the map in each loop iteration
         movePacman(map); // handle input and movement
-        
         this_thread::sleep_for(chrono::milliseconds(10)); // control game speed
         // ghost movement
         for (auto& ghost : ghosts){
             MoveGhost(ghost, map);
         }
     }
-    if (ghost.x == pacmanX && ghost.y == pacmanY){ // when ghost catches up with player game is over
-        gameover = true;
-        break;
-    }
-
+    
+    
     // Cleanup ncurses before exiting
     endwin(); // end ncurses
     cout << "Final Score: " << score << endl; //score display
