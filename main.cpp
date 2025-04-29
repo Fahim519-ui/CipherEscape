@@ -18,11 +18,14 @@ const char rest = ' ';
 const char GHOST = 'G';
 
 void initialMap(vector<vector<char>>& map){
+    // 2D vector of height number of rows and width number of rest per row
     map.assign(height, vector<char>(width,rest));
+    // top and bottom
     for (int i=0;i<90;i++){
         map[0][i]=wall;
         map[89][i]=wall;
     }
+    // left and right
     for (int i=0;i<90;i++){
         map[i][89]=wall;
         map[i][0]=wall;
@@ -143,7 +146,7 @@ void drawMap(const vector<vector<char>>& map) {
 
 
 int main(){
-    vector<vector<char>> map;
+    vector<vector<char>> map; // 2D vector 
     initialMap(map);
     drawMap(map);
     return 0;
