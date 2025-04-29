@@ -235,17 +235,7 @@ void drawMap( vector<vector<char>>& map) {
     clear(); // Clear the screen using ncurses
     for (int i = 0; i < height; i++) {
         for (int j = 0; j < width; j++) {
-            if (map[i][j] == 'P'){
-                attron(COLOR_PAIR(1));
-                mvaddch(i, j, map[i][j]);
-                attroff(COLOR_PAIR(1));
-            } else if (map[i][j] == 'G' || map[i][j] == 'H'){ 
-                attron(COLOR_PAIR(2));
-                mvaddch(i, j, map[i][j]); // Draw each character at position (i, j)
-                attroff(COLOR_PAIR(2));
-            } else {
-                mvaddch(i, j, map[i][j]);
-            }
+            mvaddch(i, j, map[i][j]);
         }
     }
     mvprintw(50,8,"%d $ left.",keyleft);
@@ -325,9 +315,7 @@ int main() {
     timeout(0); //non blocking input
     keypad(stdscr, TRUE); // enable special keys
     curs_set(0); //hide cursor
-    start_color();
-    init_pair(1, COLOR_YELLOW, COLOR_BLACK); //Pac-man
-    init_pair(2, COLOR_RED, COLOR_BLACK); //Ghosts
+    
 
     // Game loop
     while (!gameover) {
