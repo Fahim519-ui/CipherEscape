@@ -44,6 +44,11 @@ bool gameover = false;
 int keyleft=5;
 int score = 0; // scoring system
 
+template <typename T>
+T clamp(T value, T min_val, T max_val) {
+    return (value < min_val) ? min_val : (value > max_val) ? max_val : value;
+}
+
 // Ghost system structure
 struct Ghost {
     int x;
@@ -242,7 +247,9 @@ void drawMap( vector<vector<char>>& map) {
             } else if (map[i][j] == 'G' || map[i][j] == 'H'){ 
                 attron(COLOR_PAIR(2));
                 mvaddch(i, j, map[i][j]); // Draw each character at position (i, j)
-                attroff(COLOR_PAIR(1) | COLOR_PAIR(2));
+                attroff(COLOR_PAIR(2));
+            } else {
+                mvaddch(i, j, map[i][j]);
             }
         }
     }
