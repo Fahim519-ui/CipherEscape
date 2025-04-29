@@ -31,11 +31,14 @@ int main() {
 			// Call function for option 5
 			cout << "Option 5 selected." << endl;
 			Sleep(500);
+			Savegame(uinfo);//save user data
 		}
 		else if (uchoice == 6) {
 			// Call function for option 6
 			cout << "Option 6 selected." << endl;
 			Sleep(500);
+			Savegame(uinfo);//save user data
+			break;
 		}
 		else if (uchoice == 7) {
 			// Exit the program
