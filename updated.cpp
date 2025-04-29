@@ -44,11 +44,6 @@ bool gameover = false;
 int keyleft=5;
 int score = 0; // scoring system
 
-template <typename T>
-T clamp(T value, T min_val, T max_val) {
-    return (value < min_val) ? min_val : (value > max_val) ? max_val : value;
-}
-
 // Ghost system structure
 struct Ghost {
     int x;
@@ -299,8 +294,11 @@ void MoveGhost(Ghost& ghost, vector<vector<char>>& map){
     char prev_char = map[original_x][original_y]; //store current cell
     
     auto target = ghost.path[ghost.current_target];
-    int dx = clamp(target.first - ghost.x, -1, 1);
-    int dy = clamp(target.second - ghost.y, -1, 1);
+    int dx = target.first - ghost.x;
+    dx = (dx > 0) ? 1 : ((dx < 0) ? -1 : 0);
+    int dy = target.second - ghost.y;
+    dy = (dy > 0) ? 1 : ((dy < 0) ? -1 : 0);
+    
     if (ValidPosition(ghost.x + dx, ghost.y+dy, map)){
         ghost.x +=dx;
         ghost.y += dy;
