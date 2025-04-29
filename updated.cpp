@@ -239,16 +239,18 @@ void drawMap( vector<vector<char>>& map) {
                 attron(COLOR_PAIR(1));
                 mvaddch(i, j, map[i][j]);
                 attroff(COLOR_PAIR(1));
-            else if (map[i][j] == 'G' || map[i][j] == 'H'){ 
+            } else if (map[i][j] == 'G' || map[i][j] == 'H'){ 
                 attron(COLOR_PAIR(2));
                 mvaddch(i, j, map[i][j]); // Draw each character at position (i, j)
                 attroff(COLOR_PAIR(1) | COLOR_PAIR(2));
+            }
         }
     }
     mvprintw(50,8,"%d $ left.",keyleft);
     if(keyleft==0){
         mvprintw(51,8,"Door is open");
-        map[21][84]='D';    }
+        map[21][84]='D';    
+    }
     refresh(); // Update the screen to show changes
 }
 
