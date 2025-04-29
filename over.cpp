@@ -287,6 +287,8 @@ void movePacman(vector<vector<char> >& map) {
         score += 100;
         keysleft --;
     }
+    if(map[newX][newY]==wall){
+        gameover=true;}//If move to a wall then die
 }
 // Ghost movement
 void MoveGhost(Ghost& ghost, vector<vector<char>>& map){
