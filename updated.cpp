@@ -271,7 +271,7 @@ void movePacman(vector<vector<char>>& map) {
 void MoveGhost(Ghost& ghost, vector<vector<char>>& map){
     int original_x = ghost.x;
     int original_y = ghost.y;
-    char prev_char = map[original_x][original_y]; //store current cell
+    char original_cell = map[original_x][original_y]; //store current cell
     
     auto target = ghost.path[ghost.current_target];
     int dx = target.first - ghost.x;
@@ -288,7 +288,7 @@ void MoveGhost(Ghost& ghost, vector<vector<char>>& map){
     }
     // update map only if position changed
     if (original_x != ghost.x || original_y != ghost.y){
-        map[original_x][original_y] = prev_char;
+        map[original_x][original_y] = original_cell;
     }
     map[ghost.x][ghost.y] = ghost.display;
 }
@@ -313,12 +313,8 @@ int main() {
         movePacman(map); // handle input and movement
         // immediate collision check after player movement 
         for (auto& ghost : ghosts){
-            if (ghost.x == pacmanX && ghost.y == pacmanY){
-                gameover = true;
-                break;
-            }
+           MoveGhost(ghost, map);
         }
-        if (gameover) break;
         // ghost movement and collision check
         for (auto& ghost : ghosts){
             if (ghost.x == pacmanX && ghost.y == pacmanY){
