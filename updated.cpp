@@ -61,7 +61,7 @@ struct Ghost {
 };
 vector <Ghost> ghosts = {
 Ghost({{17, 25}, {17, 83}, {22, 83}, {22, 75}}, 'G'), // Horizontal movement
-Ghost({{27, 75}, {27, 83}, {32, 83}, {32, 75}}, 'H') // Vertical movement
+Ghost({{27, 75}, {27, 83}, {32, 83}, {32, 75}}, 'G') // Vertical movement
 };
 
 
