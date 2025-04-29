@@ -71,16 +71,7 @@ bool ValidPosition(int x, int y, const vector<vector<char> >& map){
         y >= 0 && y < width &&
         map[x][y] == rest;
 }
-void placedoor(vector<vector<char> >& map){ // secure door placememnt
-    for (int r= 20; r < 25; r++){
-        for (int c = 80; c< 88; c++){
-            if (ValidPosition(r, c, map)){
-                map[r][c] = door;
-                return;
-            }
-        }
-    }
-}
+
 void initialMap(vector<vector<char> >& map) {
     keyleft = 3;
     // create empty map filled with spaces
@@ -228,7 +219,6 @@ void initialMap(vector<vector<char> >& map) {
         }
         map[ghost.x][ghost.y] = ghost.display;
     }
-    placedoor(map);
     map[pacmanX][pacmanY] = 'P';
 }
 
