@@ -82,7 +82,7 @@ void placedoor(vector<vector<char> >& map){ // secure door placememnt
     }
 }
 void initialMap(vector<vector<char> >& map) {
-    keysleft = 3;
+    keyleft = 3;
     // create empty map filled with spaces
     map.assign(height, vector<char>(width, rest));
     // Border walls (top and bottom)
