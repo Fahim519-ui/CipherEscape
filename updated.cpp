@@ -204,6 +204,7 @@ void initialMap(vector<vector<char> >& map) {
     for (int i = 74; i < 84; i++) {
         map[27][i] = wall;
     }
+    
     // validate key placement
     vector<pair<int, int>> forbidden = {{pacmanX, pacmanY}};
     int keys_placed = 0;
