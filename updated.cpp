@@ -25,6 +25,7 @@
 #include <algorithm>
 #include <utility>
 #include <cmath> //for std::abs
+#include <ctime>
 using namespace std;
 
 // Constants for the game board
@@ -81,6 +82,7 @@ void placedoor(vector<vector<char> >& map){ // secure door placememnt
     }
 }
 void initialMap(vector<vector<char> >& map) {
+    keysleft = 3;
     // create empty map filled with spaces
     map.assign(height, vector<char>(width, rest));
     // Border walls (top and bottom)
@@ -233,10 +235,14 @@ void drawMap( vector<vector<char>>& map) {
     clear(); // Clear the screen using ncurses
     for (int i = 0; i < height; i++) {
         for (int j = 0; j < width; j++) {
-            if (map[i][j] == 'P') attron(COLOR_PAIR(1));
-            else if (map[i][j] == 'G' || map[i][j] == 'H') attron(COLOR_PAIR(2));
-            mvaddch(i, j, map[i][j]); // Draw each character at position (i, j)
-            attroff(COLOR_PAIR(1) | COLOR_PAIR(2));
+            if (map[i][j] == 'P'){
+                attron(COLOR_PAIR(1));
+                mvaddch(i, j, map[i][j]);
+                attroff(COLOR_PAIR(1));
+            else if (map[i][j] == 'G' || map[i][j] == 'H'){ 
+                attron(COLOR_PAIR(2));
+                mvaddch(i, j, map[i][j]); // Draw each character at position (i, j)
+                attroff(COLOR_PAIR(1) | COLOR_PAIR(2));
         }
     }
     mvprintw(50,8,"%d $ left.",keyleft);
@@ -301,6 +307,7 @@ void MoveGhost(Ghost& ghost, vector<vector<char>>& map){
 }
 
 int main() {
+    srand(time(NULL));
     vector<vector<char> > map;
     initialMap(map);
 
