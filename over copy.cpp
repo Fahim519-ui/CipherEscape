@@ -45,22 +45,22 @@ int score = 0; // scoring system
 struct Ghost {
     int x;
     int y;
-    vector<pair<int, int> > path;
+    vector<pair<int, int>> path;
     int current_target;
     char display;
     
-    Ghost(vector<pair<int, int> > waypoints) {
-        path = waypoints;
-        x = path[0].first;
-        y = path[0].second;
+    Ghost(vector<pair<int, int>> waypoints, char disp) {
+        : path = waypoints, display(disp), current_target[0]{
+            x = path[0].first;
+            y = path[0].second;
+        }  
     }
 };
-
 vector <Ghost> ghosts = {
 Ghost({{17, 25}, {17, 83}, {22, 83}, {22, 75}}, 'G'), // Horizontal movement
 Ghost({{27, 75}, {27, 83}, {32, 83}, {32, 75}}, 'H') // Vertical movement
-
 };
+
 
 // MAP INITIALIZATION
 bool ValidPosition(int x, int y, const vector<vector<char> >& map){
@@ -205,9 +205,10 @@ void initialMap(vector<vector<char> >& map) {
     int keys_placed = 0;
     while ((keys_placed) < 3){
         int x = rand() % 40+5, y=rand()% 80+5; // avoid edges
-        if (ValidPosition(x, y, map)){
-            none_of(forbidden.begin(), forbidden.end(), [x, y](auto p) { return abs(p.first - x) < 3 && abs(p.second -y)<3;} )){
-                map[x][y] = KEY;
+        if (ValidPosition(x, y, map) &&
+            none_of(forbidden.begin(), forbidden.end(), [x, y](auto p) {
+                return abs(p.first - x) < 3
+                map[x][y] = key;
                 forbidden.emplace_back(x, y);
                 keys_placed++;
             }
@@ -297,9 +298,9 @@ void movePacman(vector<vector<char> >& map) {
         gameover=true;}//If move to a wall then die
 }
 // Ghost movement
-void MoveGhost(Ghost& ghost, vector<vector<char> >& map){
+void MoveGhost(Ghost& ghost, vector<vector<char>>& map){
     map[ghost.x][ghost.y] = rest;
-    auto target = ghost.path[ghost.current.currentTarget];
+    auto target = ghost.path[ghost.current_target];
     int dx = clamp(target.first - ghost.x, -1, 1);
     int dy = clamp(target.second - ghost.y, -1, 1);
 
@@ -335,7 +336,7 @@ int main() {
         // ghost movement
         for (auto& ghost : ghosts){
             MoveGhost(ghost, map);
-            if (Ghost.x == playerX && ghost.y == playerY){ // when ghost catches up with player game is over
+            if (ghost.x == pacmanX && ghost.y == pacmanY){ // when ghost catches up with player game is over
                 gameover = true;
             }
         }
