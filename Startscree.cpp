@@ -47,6 +47,19 @@ void SaveUsers(const string& filename, const vector<Userinfo>& users)
     fout.close();
 }
 
+void Savegame(Userinfo userinfo)
+{
+    const string filename = "users.txt";
+	vector<Userinfo> users = LoadUsers(filename); // load existing users
+	for (auto& user : users) { // update user data
+		if (user.Username == userinfo.Username) {
+			user.Userscore = userinfo.Userscore;
+			break;
+		}
+	}
+	SaveUsers(filename, users); // save updated users
+}
+
 
 
 
@@ -113,14 +126,14 @@ void DrawBox(int style, int x, int y, int width, int height, int bg_color, int f
 void PrintMenuItems(int x, int y) { //print the main menu items
     const string menu_items[] = {
         "==Main Menu==",
-        "1. User info",
-        "2. ",
-        "3. ",
-        "4. ",
+        "1. Select User",
+        "2. Level 1",
+        "3. Level 2",
+        "4. level 3",
         "5. Save",
         "6. Save and Exit",
         "7. Exit",
-        "Press a choice between the range [1-7]"
+        "Press a choice between [1-7]"
     };
 
     // Find longest menu item for centering
@@ -143,14 +156,14 @@ void PrintMenuItems(int x, int y) { //print the main menu items
 int DrawMenu() {// draw the main menu boarder and backgrown, the menu items are printed by calling the PrintMenuItems function
     const string menu_items[] = {
         "==Main Menu==",
-        "1. User info",
-        "2. ",
-        "3. ",
-        "4. ",
+        "1. Select User",
+        "2. Level 1",
+        "3. Level 2",
+        "4. level 3",
         "5. Save",
         "6. Save and Exit",
         "7. Exit",
-        "Press a choice between the range [1-7]"
+        "Press a choice between [1-7]"
     };
     DrawBox(1, 1, 1, 118, 28, black, light_red);
 	int menu_width = 0;
@@ -188,14 +201,10 @@ int DrawMenu() {// draw the main menu boarder and backgrown, the menu items are 
 void PrintUserinfo(int x, int y) { //print the user info menu items
     const string menu_items[] = {
         "==User Info==",
-        "1. Have data",
-        "2. New user",
-        "3. ",
-        "4. ",
-        "5. ",
-        "6. ",
-        "7. Exit",
-        "Press a choice between the range [1-7]"
+        "1. Saved Users",
+        "2. New User",
+        "3. Exit",
+        "Press a choice between [1-3]"
 	};
 
     // Find longest menu item for centering
@@ -209,7 +218,7 @@ void PrintUserinfo(int x, int y) { //print the user info menu items
     // Print menu items
     SetCursorPosition(x, y);
     cout << menu_items[0];
-    for (int i = 1; i < 9; i++) {
+    for (int i = 1; i < 5; i++) {
         SetCursorPosition(x, y + i);
         cout << menu_items[i];
     }
@@ -224,16 +233,12 @@ Userinfo DrawUserinfo() // draw the user info menu boarder and backgrown, the me
     int menu_width = 0;
     const string menu_items[] = {
         "==User Info==",
-        "1. Have data",
-        "2. New user",
-        "3. ",
-        "4. ",
-        "5. ",
-        "6. ",
-        "7. Exit",
-        "Press a choice between the range [1-7]"
+        "1. Saved Users",
+        "2. New User",
+        "3. Exit",
+        "Press a choice between [1-3]"
     };
-    for (int a = 0; a < 9; a++)
+    for (int a = 0; a < 5; a++)
     {
         if (menu_items[a].length() > menu_width)
             menu_width = menu_items[a].length(); // Find length of longest line
@@ -254,7 +259,7 @@ Userinfo DrawUserinfo() // draw the user info menu boarder and backgrown, the me
     SetCursorPosition(50, 27);
     cout << "You chose option " << choice;
     Sleep(500);
-    while (choice != 7) {
+    while (choice != 3) {
         if (choice == 1) {
             // Load user data
             SetTextColor(black, light_gray);
@@ -306,21 +311,104 @@ Userinfo DrawUserinfo() // draw the user info menu boarder and backgrown, the me
             break;
         }
         else if (choice == 2) {
-            // Create new user
-            SetTextColor(black, light_gray);
-            SetCursorPosition(50, 27);
-            cout << "Creating new user...";
-            Sleep(500);
+
+            const string filename = "users.txt";
+            vector<Userinfo> users = LoadUsers(filename);
+
             system("cls");
             DrawBox(1, 1, 1, 118, 28, black, light_red);
             DrawBox(2, menu_x, 4, menu_width, 13, white, black, 1, light_gray, dark_gray);
+
             SetTextColor(black, light_gray);
-            SetCursorPosition(42, 5);
-            cout << "Username" << endl;
-            SetCursorPosition(42, 6);
-            cout << "Userscore" << endl;
-            Sleep(1000);
-            // Create new user logic here
+            SetCursorPosition(menu_x + 2, 5);
+            cout << "Add New User";
+            SetCursorPosition(menu_x + 2, 7);
+            cout << "Choose user slot (1-5) to add new user:";
+
+            // Show current users
+            for (int i = 0; i < 5; i++) {
+                SetCursorPosition(menu_x + 4, 9 + i);
+                cout << (i + 1) << ". " << users[i].Username << " - Score: " << users[i].Userscore;
+            }
+            
+
+            int slot = 0;
+            while (true) {
+                SetCursorPosition(menu_x + 2, 15);
+                cout << "Enter slot number:  \b";
+                cin >> slot;
+
+                if (slot >= 1 && slot <= 5) {
+                    break;
+                }
+                else {
+                    SetCursorPosition(menu_x + 2, 16);
+                    cout << "Invalid slot. Choose between 1 and 5.";
+                    Sleep(1000);
+                    SetCursorPosition(menu_x + 2, 16);
+                    cout << string(40, ' '); // clear error message
+                    SetCursorPosition(menu_x + 2, 15);
+                    cout << string(30, ' '); // clear input line
+                }
+            }
+
+            string new_name;
+			SetCursorPosition(menu_x + 2, 17);
+            cout << "Enter new username: ";
+            getline(cin, new_name);
+            while (true) {
+                SetCursorPosition(menu_x + 2, 17);
+                cout << "Enter new username: ";
+         
+                getline(cin, new_name);
+
+                if (new_name.empty()) {
+                    Sleep(1000);
+                    SetCursorPosition(menu_x + 2, 18);
+                    cout << "Username cannot be empty.";
+                    Sleep(1000);
+                    SetCursorPosition(menu_x + 2, 18);
+                    cout << string(30, ' ');
+                    continue;
+                }
+
+                bool duplicate = false;
+                for (const auto& user : users) {
+                    if (user.Username == new_name) {
+                        duplicate = true;
+                        break;
+                    }
+                }
+
+                if (duplicate) {
+                    SetCursorPosition(menu_x + 2, 18);
+                    cout << "Username already exists. Try another.";
+                    Sleep(1000);
+                    SetCursorPosition(menu_x + 2, 18);
+                    cout << string(40, ' ');
+                    SetCursorPosition(menu_x + 2, 17);
+                    cout << string(40, ' ');
+                }
+                else {
+                    break;
+                }
+            }
+
+            // Add user with score 0
+            users[slot - 1].Username = new_name;
+            users[slot - 1].Userscore = 0;
+
+            SetCursorPosition(menu_x + 2, 19);
+            cout << "User added to slot " << slot << " with score 0.";
+            Sleep(1500);
+
+            SaveUsers(filename, users);
+
+            system("cls");
+            DrawBox(1, 1, 1, 118, 28, black, light_red);
+            DrawBox(2, menu_x, 4, menu_width, 13, white, black, 1, light_gray, dark_gray);
+            PrintUserinfo(menu_x + 2, 5);
+            Userinfo newUserinfo = users[slot - 1];
             return newUserinfo;
             break;
         }
@@ -351,7 +439,18 @@ Userinfo DrawUserinfo() // draw the user info menu boarder and backgrown, the me
         cout << "You chose option " << choice;
         Sleep(500);
     }
+    const string filename = "users.txt";
+    vector<Userinfo> users = LoadUsers(filename);
+    newUserinfo = users[0];
+    SetTextColor(black, light_gray);
+    SetCursorPosition(52, 20);
+    cout << "Defult to user 1";
+    Sleep(1500);
+    return newUserinfo;
 }
+
+
+
   
 
 

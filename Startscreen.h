@@ -5,6 +5,7 @@
 #include<chrono>
 #include<vector>
 #include<fstream>
+#include <limits>
 
 
 using namespace std;
@@ -44,3 +45,4 @@ void PrintUserinfo(int x, int y);
 Userinfo DrawUserinfo();//get user data
 vector<Userinfo> LoadUsers(const string& filename);
 void SaveUsers(const string& filename, const vector<Userinfo>& users);
+void Savegame(Userinfo userinfo);
