@@ -331,6 +331,7 @@ int main() {
     }
     if (ghost.x == pacmanX && ghost.y == pacmanY){ // when ghost catches up with player game is over
         gameover = true;
+        break;
     }
 
     // Cleanup ncurses before exiting
