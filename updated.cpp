@@ -251,6 +251,9 @@ void movePacman(vector<vector<char>>& map) {
     if (newX < 0 || newX >= height || newY < 0 || newY >= width){
         return; // ignore movement outisde the map
     }
+    if (map[newX][newY]=='D'){
+        gameover=true;
+    }
     // Check for key collection
     if (map[newX][newY] == key){
         // scoring system
@@ -262,10 +265,6 @@ void movePacman(vector<vector<char>>& map) {
         pacmanX=newX;
         pacmanY=newY;
         map[pacmanX][pacmanY]='P';
-        
-        if(map[newX][newY]=='D'){
-            gameover=true;
-        }
     }
 }
 // Ghost movement
