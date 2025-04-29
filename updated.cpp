@@ -327,10 +327,10 @@ int main() {
         // ghost movement
         for (auto& ghost : ghosts){
             MoveGhost(ghost, map);
-            if (ghost.x == pacmanX && ghost.y == pacmanY){ // when ghost catches up with player game is over
-                gameover = true;
-            }
         }
+    }
+    if (ghost.x == pacmanX && ghost.y == pacmanY){ // when ghost catches up with player game is over
+        gameover = true;
     }
 
     // Cleanup ncurses before exiting
