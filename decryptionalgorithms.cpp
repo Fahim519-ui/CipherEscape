@@ -35,7 +35,6 @@ map<string, map<string, vector<Question>>> caesarBank = {
             }
         }
     },
-    // hints missing for medium and hard
     {"medium", // key 1.2
         { // sub-map
             // key 2
@@ -59,10 +58,10 @@ map<string, map<string, vector<Question>>> caesarBank = {
             {"caesar",
                 // vector of Questions
                 {
-                Question("Dmiluz kuwmgmkwt twayfk af 5 efazlmk", "Launch sequence begins in 5 minutes", ""),
-                Question("FIVF MFE PYV XVVUWO AB WJXBCDL", "OPEN THE FILE HIDDEN IN DESKTOP", ""),
-                Question("GUR GEHWG VF OHVIRQ VA GUR PBQR", "THE TRUTH IS BURIED IN THE CODE", ""),
-                Question("HWTTPVSQ NXH PL SZWVTFJH", "SPEEDING CARS CAN BE DANGEROUS", ""),
+                Question("Dmiluz kuwmgmkwt twayfk af 5 efazlmk", "Launch sequence begins in 5 minutes", "Shift by 8"),
+                Question("FIVF MFE PYV XVVUWO AB WJXBCDL", "OPEN THE FILE HIDDEN IN DESKTOP", "Shift by 9"),
+                Question("GUR GEHWG VF OHVIRQ VA GUR PBQR", "THE TRUTH IS BURIED IN THE CODE", "Shift by 13"),
+                Question("HWTTPVSQ NXH PL SZWVTFJH", "SPEEDING CARS CAN BE DANGEROUS", "Shift by 11"),
                 Question("OLEV ILOZ DQXKX OE LBYXE XG KVUB", "EVERY STEP TAKES YOU CLOSER TO YOUR GOAL", "Shift by 10"),
                 Question("DZWE LWIH JXLBB, JXFLH FQ JXHWG DQNB", "MIND OVER MATTER, FOCUS ON YOUR DREAMS", "Shift by 19"),
                 Question("IUNJSAZB WJ WDCVK, ZRQ XGKNGA WJ GGUC", "KNOWLEDGE IS POWER, BUT WISDOM IS KING", "Shift by 22")
@@ -264,7 +263,7 @@ bool askQuestions(const map<string, map<string, vector<Question>>>& bank, const 
 }
 
 bool startDecryptionGame() {
-    bool escaped=false; // coco
+    bool escaped=false;
     while (!escaped) {
         cout << "\n=== Decryption Challenge: Escape Room ===\n";
         cout << "To escape the room, you must solve 3 puzzles correctly!\n";
