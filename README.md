@@ -7,9 +7,9 @@ This C++ escape room game challenges players to explore a mysterious map in sear
 1. Load and Save Player Data: The game supports saving data for up to five players. Players can load and save their scores through file input/output operations.
 2. Randomized Key Placement: The positions of the keys are randomly generated each game, ensuring a different experience every time.
 3. Multiple Difficulty Levels: Players can choose from three difficulty levels, each offering different
-4. Dynamic Memory Management: The game utilize vector to store and update players data while the game is running.
-5. Data structures: The game groups all variable relating to storing player data in one structure to help simpify data storing.
-6. Organized Code Structure: The game is divided into six separate source files, each handling different aspects of the gameplay. 
+4. Dynamic Memory Management: The game utilize vector to store and update data while the game is running.
+5. Data structures: Related variables and functions are grouped into structures to simplify the organization and management of different game components.
+6. Organized Code Structure: The game is divided into  separate source files, each handling different aspects of the gameplay. 
 # Quick Start Guide
 * First, clone this repository to your local folder<br/>
 ```
