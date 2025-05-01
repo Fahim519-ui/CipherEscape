@@ -52,7 +52,7 @@ vector <Ghost> ghosts = {
 bool ValidPosition(int x, int y, const vector<vector<char> >& map){
     return x >= 0 && x < height &&
            y >= 0 && y < width &&
-           map[x][y] != wall; // Allow movement through ' ', '$', 'D'
+           (map[x][y] == rest || map[x][y] == door); // Allow movement through ' ', '$', 'D'
 }
 
 void initialMap(vector<vector<char> >& map) {
@@ -297,11 +297,21 @@ void MoveGhost(Ghost& ghost, vector<vector<char>>& map){
             map[ghost.x][ghost.y] = ghost.display;
         }
     }
+
+    if (ValidPosition(ghost.x + dx, ghost.y + dy, map) && map[ghost.x + dx][ghost.y + dy] != key){
+        ghost.x +=dx;
+        ghost.y += dy;
+    }
     
     // Check if reached target waypoint
     if (ghost.x == target.first && ghost.y == target.second){
         ghost.current_target = (ghost.current_target + 1) % ghost.path.size();
     }
+    // restore original cell including keys
+    if (original_x != ghost.x || original_y != ghost.y){
+        map[original_x][original_y] = original_cell;
+    }
+    map[ghost.x][ghost.y] = ghost.display;
 }
 
 int main() {
