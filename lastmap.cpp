@@ -54,7 +54,14 @@ bool ValidPosition(int x, int y, const vector<vector<char> >& map){
            y >= 0 && y < width &&
            (map[x][y] == rest || map[x][y] == door); // Allow movement through ' ', '$', 'D'
 }
-
+bool Noghost(int x,int y){
+    if(x>=3&&x<=18&&y>=3&&y<=45){
+        return false;}
+    if(x>=16&&x<=31&&y>=55&&y<=70){
+        return false;
+    }
+    return true;
+}
 void initialMap(vector<vector<char> >& map) {
     keyleft = 3;
     // create empty map filled with spaces
@@ -190,7 +197,7 @@ void initialMap(vector<vector<char> >& map) {
         if (ValidPosition(x, y, map) &&
             none_of(forbidden.begin(), forbidden.end(), [x, y](auto p) {
             return abs(p.first - x) < 3 && abs(p.second -y) < 3;
-            })) {
+            })&&Noghost(x,y) {
             map[x][y] = key;
             forbidden.emplace_back(x, y);
             keys_placed++;
