@@ -11,4 +11,15 @@ This C++ game is an escape room game. Player wwil be placed in a map, where they
 6. The game consist of 6 files, differnt parts of the game are seperated to different files to make it easier to read. There also is a makefile to enable easy installation.
 # Quick Start Guide
 * First, clone this repository to your local folder<br/>
-  `git clone `
+```
+git clone https://github.com/Fahim519-ui/ENGG-1340-Group-Project.git
+```
+* Second, built the game with the makefile
+```
+make game
+```
+* Finally, execute the game
+```
+./game
+```
+
