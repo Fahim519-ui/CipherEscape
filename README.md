@@ -31,7 +31,7 @@ git clone https://github.com/Fahim519-ui/ENGG-1340-Group-Project.git
 ```
 * Built the game
 ```
-g++ -std=c++14 -pthread -o game mainfinal.cpp startscreen.cpp finalversionmap.cpp decryptionalgorithms.cpp -lncurses
+g++ -std=c++14 -pthread -o game main.cpp startscreen.cpp map.cpp decryptionalgorithms.cpp -lncurses
 ```
 * Run the game
 ```
