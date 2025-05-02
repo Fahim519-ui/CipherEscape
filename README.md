@@ -1,7 +1,14 @@
 
 # ENGG1340-Group219
 ## Members
-Chen Yu Wai 3036391900, Ek-anankul Wirith 3036325391, Fahim Ahmed 3036440622, Fan Lingjun 3026290132, Khan Saleha 3036183729
+| Name                     | UID        | Contribution                                                                              |
+| ------------------------ | ---------- | ----------------------------------------------------------------------------------------- |
+| Chen Yu Wai (Coco)       | 3036391900 | Collaborated on decryption logic (`decryptionalgorithms.cpp`, `.h`) and edited `main.cpp` |
+| Fahim Ahmed              | 3036440622 | Developed map system (`finalversionmap.cpp`, `map.h`)                                     |
+| Fan Lingjun (Finn)       | 3026290132 | Helped develop map system and created the project video                                   |
+| Ek-anankul Wirith (Inns) | 3036325391 | Created start screen and menu (`startscreen.cpp`, `.h`), and `README.md`                  |
+| Khan Saleha              | 3036183729 | Worked on decryption logic (`decryptionalgorithms.cpp`, `.h`) and edited `main.cpp`       |
+
 # Description
 This C++ escape room game challenges players to explore a mysterious map in search of three keys needed to escape. While navigating the map, players must run from ghosts that chase them. Upon reaching each key, a puzzle appears — a series of ciphers that must be decoded to collect the key. Once all three keys are successfully obtained, the exit door opens, allowing the player to make their escape.
 # Features of the game
