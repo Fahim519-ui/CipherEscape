@@ -66,6 +66,7 @@ int main() {
                     MoveGhost(ghost, map);
                     if (ghost.x == pacmanX && ghost.y == pacmanY) {
                         gameover = true;
+                        break; // exit from the loop
                     }
                 }
                 this_thread::sleep_for(chrono::milliseconds(50));
