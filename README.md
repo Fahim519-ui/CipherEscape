@@ -1,7 +1,7 @@
 
 # ENGG1340-Group219
 ## Members
-Chen Yu Wai 3036391900, Ek-anankul Wirith 3036325391, Fahim Ahmed 3036440622, Fan Lingjun 3026290132, Khan Salena 3036183729
+Chen Yu Wai 3036391900, Ek-anankul Wirith 3036325391, Fahim Ahmed 3036440622, Fan Lingjun 3026290132, Khan Saleha 3036183729
 # Description
 This C++ escape room game challenges players to explore a mysterious map in search of three keys needed to escape. While navigating the map, players must run from ghosts that chase them. Upon reaching each key, a puzzle appears — a series of ciphers that must be decoded to collect the key. Once all three keys are successfully obtained, the exit door opens, allowing the player to make their escape.
 # Features of the game
