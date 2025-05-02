@@ -23,10 +23,12 @@ vector <Ghost> ghosts = {
 };
 
 // MAP INITIALIZATION
-bool ValidPosition(int x, int y, const vector<vector<char> >& map){
-    return x >= 0 && x < height &&
-           y >= 0 && y < width &&
-           (map[x][y] == rest || map[x][y] == door); // Allow movement through ' ', '$', 'D'
+bool ValidPosition(int x, int y, const vector<vector<char>>& map){
+    return x >= 0 && x < height && y >= 0 && y < width && map[x][y] == rest;
+}
+
+bool GhostValidPosition(int x, int y, const vector <vector<char>>& map){
+    return x >= 0 && x < height && y >= 0 && y < width && (map[x][y] == rest || map[x][y] == 'P');
 }
 bool Noghost(int x,int y){
     if(x>=3&&x<=18&&y>=3&&y<=45){
