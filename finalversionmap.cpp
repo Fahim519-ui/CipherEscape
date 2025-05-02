@@ -203,6 +203,7 @@ void drawMap(vector<vector<char>>& map) {
         }
     }
     mvprintw(50,8,"%d $ left.",keyleft);
+    myprintw(height +2, 1, "Press Q to quit")
     if(keyleft==0){
         mvprintw(51,8,"Door is open");
         map[21][84]='D';
@@ -222,6 +223,9 @@ void movePacman(vector<vector<char>>& map, const string& difficulty) {
         case 's': case 'S': newX++; break;
         case 'a': case 'A': newY--; break;
         case 'd': case 'D': newY++; break;
+        case 'q': case 'Q': // new quit command
+            gameover = true;
+            return; // Immediate effect
         default: return;
     }
     // boundary checks
