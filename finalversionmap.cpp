@@ -267,36 +267,19 @@ void MoveGhost(Ghost& ghost, vector<vector<char>>& map){
     int dy = target.second - ghost.y;
     dy = (dy > 0) ? 1 : ((dy < 0) ? -1 : 0);
     
-    if (ValidPosition(ghost.x + dx, ghost.y + dy, map)){
+    if (GhostValidPosition(ghost.x + dx, ghost.y + dy, map)){
         // Move to new position
         ghost.x += dx;
         ghost.y += dy;
-        map[original_x][original_y] = original_cell;
-        map[ghost.x][ghost.y] = ghost.display;
-    } else {
-        // Collision with wall: move to previous waypoint
-        int prev_target = (ghost.current_target == 0) ? ghost.path.size() - 1 : ghost.current_target - 1;
-        ghost.current_target = prev_target;
-        // Update target for next iteration
-        target = ghost.path[ghost.current_target];
-        dx = target.first - ghost.x;
-        dx = (dx > 0) ? 1 : ((dx < 0) ? -1 : 0);
-        dy = target.second - ghost.y;
-        dy = (dy > 0) ? 1 : ((dy < 0) ? -1 : 0);
-        if (ValidPosition(ghost.x + dx, ghost.y + dy, map)){
-            ghost.x += dx;
-            ghost.y += dy;
-            map[original_x][original_y] = original_cell;
-            map[ghost.x][ghost.y] = ghost.display;
-        }
-    }
-
-    
-    // Check if reached target waypoint
+    } 
+     // Check if reached target waypoint
     if (ghost.x == target.first && ghost.y == target.second){
         ghost.current_target = (ghost.current_target + 1) % ghost.path.size();
     }
-    // restore original cell including keys
+    // Update map graphics
+    map[original_x][original_y] = original_cell;
+    map[ghost.x][ghost.y] = ghost.display;
+    
 }
 
 /*
