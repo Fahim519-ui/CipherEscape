@@ -5,8 +5,8 @@
 | ------------------------ | ---------- | ----------------------------------------------------------------------------------------- |
 | Chen Yu Wai (Coco)       | 3036391900 | Collaborated on decryption logic (`decryptionalgorithms.cpp`, `.h`) and edited `main.cpp` |
 | Fahim Ahmed              | 3036440622 | Developed map system (`finalversionmap.cpp`, `map.h`)                                     |
-| Fan Lingjun (Finn)       | 3026290132 | Helped develop map system and created the project video                                   |
-| Ek-anankul Wirith (Inns) | 3036325391 | Created start screen and menu (`startscreen.cpp`, `.h`), and `README.md`                  |
+| Fan Lingjun (Finn)       | 3026290132 | Helped develop map system (`finalversionmap.cpp`, `map.h`) and created the project video                                   |
+| Ek-anankul Wirith (Inns) | 3036325391 | Created start screen and menu (`startscreen.cpp`, ``startscreen.h`), and `README.md`                  |
 | Khan Saleha              | 3036183729 | Worked on decryption logic (`decryptionalgorithms.cpp`, `.h`) and edited `main.cpp`       |
 
 # Description
