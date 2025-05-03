@@ -215,7 +215,7 @@ bool solvePuzzle(int keyNumber, const string& difficulty, int& score) { // start
     return startDecryptionGame(difficulty, score);
 }
 
-void movePacman(vector<vector<char>>& map, const string& difficulty) { // processes player input and moves Pacman on the map according to difficulty
+void movePacman(vector<vector<char>>& map, const string& difficulty, int& score) { // processes player input and moves Pacman on the map according to difficulty
     int newX = pacmanX, newY = pacmanY;
     int ch = getch();
     switch (ch) {

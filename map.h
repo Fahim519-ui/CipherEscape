@@ -63,7 +63,7 @@ bool ValidPosition(int x, int y, const vector<vector<char>>& map);  // checks if
 bool Noghost(int x, int y); // checks if position x y is free from ghost patrol areas
 void initialMap(vector<vector<char>>& map); // initializes the game map with walls, keys, doors, ghosts, and player position
 void drawMap(vector<vector<char>>& map); // renders the current game map to the screen using ncurses
-void movePacman(vector<vector<char>>& map, const string& difficulty); // processes player input and moves Pacman on the map according to difficulty
+void movePacman(vector<vector<char>>& map, const string& difficulty, int& score); // processes player input and moves Pacman on the map according to difficulty
 void MoveGhost(Ghost& ghost, vector<vector<char>>& map); //moves a ghost along its path on the map, updating its position
 bool solvePuzzle(int keyNumber, const string& difficulty, int& score); // starts the puzzle for a key, returns true if solved successfully and updates score
 

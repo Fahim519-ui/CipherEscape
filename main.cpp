@@ -61,7 +61,7 @@ int main() {
             // Game loop
             while (!gameover) {
                 drawMap(map);
-                movePacman(map, difficulty);
+                movePacman(map, difficulty, score);
                 for (auto& ghost : ghosts) {
                     MoveGhost(ghost, map);
                     if (ghost.x == pacmanX && ghost.y == pacmanY) {
@@ -80,6 +80,7 @@ int main() {
             } else {
                 mvprintw(23, 20, "Game Over! You were caught by a ghost. Final Score: %d", score);
             }
+            currentUser.Userscore=score;
 
             mvprintw(24, 20, "Press Enter to return to menu...");
             refresh();
