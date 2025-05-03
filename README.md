@@ -1,6 +1,7 @@
 
 # ENGG1340-Group219
-## Members
+## CipherEscape
+# Members
 | Name                     | UID        | Contribution                                                                              |
 | ------------------------ | ---------- | ----------------------------------------------------------------------------------------- |
 | Chen Yu Wai (Coco)       | 3036391900 | Collaborated on decryption logic (`decryptionalgorithms.cpp`, `.decryptionalgorithms.h`) and integrated the main execution flow in `main.cpp` |
