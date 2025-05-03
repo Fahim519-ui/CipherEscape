@@ -28,6 +28,10 @@ bool ValidPosition(int x, int y, const vector<vector<char> >& map){ // checks if
            y >= 0 && y < width &&
            (map[x][y] == rest || map[x][y] == door); // Allow movement through ' ', '$', 'D'
 }
+bool GhostValidPosition(int x, int y, const vector<vector<char>>& map){
+     return x >= 0 && x < height && y >= 0 && y < width &&
+           (map[x][y] == rest || map[x][y] == door || map[x][y] == 'P'); // Allow movement through ' ', '$', 'D'
+}
 bool Noghost(int x,int y){ // checks if position x y is free from ghost patrol areas
     if(x>=3&&x<=18&&y>=3&&y<=45){
         return false;}
