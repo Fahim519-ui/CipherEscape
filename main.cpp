@@ -69,6 +69,7 @@ int main() {
                         break; // exit from the loop
                     }
                 }
+                if (gameover) break;
                 this_thread::sleep_for(chrono::milliseconds(50));
             }
 
