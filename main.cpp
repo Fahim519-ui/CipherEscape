@@ -1,153 +1,124 @@
-//
-//  main.cpp
-//  gp 2113
-//
-//  Created by 范凌钧 on 2025/4/13.
-//
+// g++ -std=c++14 -pthread -o game main.cpp startscreen.cpp map.cpp decryptionalgorithms.cpp -lncurses
+// ./game
 
 #include <iostream>
-#include <vector>
+#include <thread>
+#include <chrono>
+#include <atomic>
+#include <limits>
+#include "startscreen.h"
+#include "map.h"
+#include "decryptionalgorithms.h"
+
 using namespace std;
 
-// Constants for the game board
-const int width = 90;
-const int height = 90;
-// Game board symbols
-const char wall = '+';
-const char rest = ' ';
-const char GHOST = 'G';
+int main() {
+    // Initialize ncurses
+    initscr();
+    echo();
+    cbreak();
+    keypad(stdscr, TRUE);
+    curs_set(0);
+    start_color();
+    init_pair(1, COLOR_WHITE, COLOR_BLACK);
 
-void initialMap(vector<vector<char>>& map){
-    // 2D vector of height number of rows and width number of rest per row
-    map.assign(height, vector<char>(width,rest));
-    // top and bottom
-    for (int i=0;i<90;i++){
-        map[0][i]=wall;
-        map[89][i]=wall;
-    }
-    // left and right
-    for (int i=0;i<90;i++){
-        map[i][89]=wall;
-        map[i][0]=wall;
-    }
-    for (int i=4;i<42;i++){
-        map[i][4]=wall;
-    }
-    for (int i=45;i<64;i++){
-        map[i][4]=wall;
-    }
-    for (int i=67;i<86;i++){
-        map[i][4]=wall;
-    }
-    for (int i=4;i<44;i++){
-        map[4][i]=wall;
-    }
-    for (int i=4;i<44;i++){
-        map[41][i]=wall;
-    }
-    for (int i=47;i<86;i++){
-        map[4][i]=wall;
-    }
-    for(int i=4;i<42;i++){
-        map[i][43]=wall;}
-    for(int i=4;i<40;i++){
-        map[i][47]=wall;
-    }
-    for(int i=4;i<37;i++){
-        map[i][85]=wall;
-    }
-    for(int i=0;i<6;i++){
-        map[36][80+i]=wall;
-    }
-    map[37][80]=map[38][80]=map[39][80]=wall;
-    for (int i=48;i<80;i++){
-        map[39][i]=wall;}
-    for (int i=4;i<27;i++){
-        map[45][i]=wall;
-    }
-    for(int i=4;i<27;i++){
-        map[63][i]=wall;}
-    for(int i=4;i<27;i++){
-        map[67][i]=wall;}
-    for (int i=30;i<54;i++){
-        map[45][i]=wall;
-    }
-    for (int i=46;i<75;i++){
-        map[i][26]=wall;
-    }
-    for (int i=46;i<72;i++){
-        map[i][30]=wall;
-    }
-    for (int i=30;i<54;i++){
-        map[71][i]=wall;}
-    for (int i=46;i<71;i++){
-        map[i][53]=wall;
-    }
-    for (int i=27;i<38;i++){
-        map[75][i]=wall;
-    }
-    for (int i=5;i<38;i++){
-        map[85][i]=wall;
-    }
-    for (int i=76;i<85;i++){
-        map[i][37]=wall;
-    }
-    for (int i=76;i<85;i++){
-        map[i][41]=wall;
-    }
-    for (int i=41;i<58;i++){
-        map[76][i]=wall;
-    }
-    for (int i=45;i<86;i++){
-        map[85][i]=wall;
-    }
-    for (int i=84;i>57;i--){
-        map[i][85]=wall;
-    }
-    for (int i=76;i>57;i--){
-        map[i][57]=wall;
-    }
-    for (int i=58;i<85;i++){
-        map[58][i]=wall;
-    }
-    for (int i=42;i<55;i++){
-        if(i==47){
-            continue;
+    Userinfo currentUser;
+    bool userSelected = false;
+    int score = 0;
+
+    while (true) {
+        int choice = DrawMenu();
+        clear();
+        refresh();
+
+        if (choice == 1) {
+            currentUser = DrawUserinfo();
+            userSelected = true;
+            mvprintw(23, 35, "User %s selected. Press any key to continue.", currentUser.Username.c_str());
+            refresh();
+            getch();
+        } else if (choice >= 2 && choice <= 4) {
+            if (!userSelected) {
+                mvprintw(23, 35, "Please select a user first (Option 1). Press any key to continue.");
+                refresh();
+                getch();
+                continue;
+            }
+
+            string difficulty;
+            if (choice == 2) difficulty = "easy";
+            else if (choice == 3) difficulty = "medium";
+            else difficulty = "hard";
+
+            // Initialize map
+            vector<vector<char>> map;
+            score = currentUser.Userscore;
+            initialMap(map);
+
+            // Initialize ncurses for map
+            timeout(0); // Non-blocking input for game loop
+
+            // Game loop
+            while (!gameover) {
+                drawMap(map);
+                movePacman(map, difficulty);
+                for (auto& ghost : ghosts) {
+                    MoveGhost(ghost, map);
+                    if (ghost.x == pacmanX && ghost.y == pacmanY) {
+                        gameover = true;
+                        break; // exit from the loop
+                    }
+                }
+                if (gameover) break;
+                this_thread::sleep_for(chrono::milliseconds(50));
+            }
+
+            clear();
+
+            if (keyleft == 0 && map[pacmanX][pacmanY] == door) {
+                mvprintw(23, 20, "Congratulations! You escaped! Final Score: %d", score);
+            } else {
+                mvprintw(23, 20, "Game Over! You were caught by a ghost. Final Score: %d", score);
+            }
+
+            mvprintw(24, 20, "Press Enter to return to menu...");
+            refresh();
+            timeout(-1);
+
+            
+            int ch;
+            do {
+                ch = getch();
+            } while (ch != '\n' && ch != '\r');
+
+            // Reset game state variables
+            
+            gameover = false;
+            keyleft = 3;
+
+            
+        } else if (choice == 5 || choice == 6) {
+            if (!userSelected) {
+                mvprintw(23, 35, "Please select a user first (Option 1). Press any key to continue.");
+                refresh();
+                getch();
+                continue;
+            }
+            UpdateUserScore(currentUser.Username, score);
+            mvprintw(23, 35, "User %s's score saved. Press any key to continue.", currentUser.Username.c_str());
+            refresh();
+            getch();
+            if (choice == 6) break;
+        } else if (choice == 7) {
+            break;
+        } else {
+            mvprintw(23, 35, "Invalid choice. Press any key to continue.");
+            refresh();
+            getch();
         }
-        map[i][58]=wall;
     }
-    for (int i=42;i<55;i++){
-        map[i][63]=wall;
-    }
-    for (int i=42;i<55;i++){
-        if(i==50){
-            continue;
-        }
-        map[i][68]=wall;
-    }
-    for (int i=74;i<84;i++){
-        map[42][i]=wall;
-    }
-    for (int i=74;i<84;i++){
-        map[47][i]=wall;}
-    for (int i=74;i<84;i++){
-        map[52][i]=wall;}
-}
 
-
-void drawMap(const vector<vector<char>>& map) {
-    for (int i = 0; i < height; i++) {
-        for (int j = 0; j < width; j++) {
-            cout << map[i][j] ;
-        }
-        cout << endl;
-    }
-}
-
-
-int main(){
-    vector<vector<char>> map; // 2D vector 
-    initialMap(map);
-    drawMap(map);
+    endwin();
+    cout << "Thanks for playing!" << endl;
     return 0;
 }

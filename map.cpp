@@ -1,31 +1,4 @@
-//
-//  main.cpp
-//  gp 2113
-//
-//  Created by 范凌钧 on 2025/4/13.
-//
-
-//
-//  main.cpp
-//  gp 2113
-//
-//  Created by 范凌钧 on 2025/4/13.
-//
-// Pac-man style Game
-// Objective: Collect all keys to unlock the door and escape
-
-#include <iostream>
-#include <vector>
-#include <ncurses.h> // console I/O handling
-#include <chrono> // Time management
-#include <thread> // sleep functionality
-#include <stdlib.h>
-#include <string>
-#include <cstdlib> // random number generation
-#include <algorithm>
-#include <utility>
-#include <cmath> //for std::abs
-#include <ctime>
+#include "map.h"
 using namespace std;
 
 // Constants for the game board
@@ -44,35 +17,26 @@ bool gameover = false;
 int keyleft=5;
 int score = 0; // scoring system
 
-// Ghost system structure
-struct Ghost {
-    int x;
-    int y;
-    vector<pair<int, int>> path;
-    int current_target;
-    char display;
-    //constructor
-    Ghost(vector<pair<int, int>> waypoints, char disp)
-        : path(waypoints), display(disp), current_target(0) {
-            x = path[0].first;
-            y = path[0].second;
-    }
-    
-};
 vector <Ghost> ghosts = {
-Ghost({{17, 25}, {17, 83}, {22, 83}, {22, 75}}, 'G'), // Horizontal movement
-Ghost({{27, 75}, {27, 83}, {32, 83}, {32, 75}}, 'G') // Vertical movement
+    Ghost({{3, 3}, {3, 45}, {18, 45}, {18, 3}}, 'G'), // Simplified path
+    Ghost({{16, 55}, {16, 70}, {31, 70}, {31, 55}}, 'G') // Simplified path
 };
-
 
 // MAP INITIALIZATION
-bool ValidPosition(int x, int y, const vector<vector<char> >& map){
+bool ValidPosition(int x, int y, const vector<vector<char> >& map){ // checks if position x y is within map bounds and walkable (space or door)
     return x >= 0 && x < height &&
-        y >= 0 && y < width &&
-        map[x][y] == rest;
+           y >= 0 && y < width &&
+           (map[x][y] == rest || map[x][y] == door); // Allow movement through ' ', '$', 'D'
 }
-
-void initialMap(vector<vector<char> >& map) {
+bool Noghost(int x,int y){ // checks if position x y is free from ghost patrol areas
+    if(x>=3&&x<=18&&y>=3&&y<=45){
+        return false;}
+    if(x>=16&&x<=31&&y>=55&&y<=70){
+        return false;
+    }
+    return true;
+}
+void initialMap(vector<vector<char> >& map) { // initializes the game map with walls, keys, doors, ghosts, and player position
     keyleft = 3;
     // create empty map filled with spaces
     map.assign(height, vector<char>(width, rest));
@@ -80,21 +44,23 @@ void initialMap(vector<vector<char> >& map) {
     for (int i = 0; i < 90; i++) {
         map[0][i] = wall;
         map[44][i] = wall;
-    }// Side Borders
+    }
+    // Side Borders
     for (int i = 0; i < 44; i++) {
         map[i][89] = wall;
         map[i][0] = wall;
-    }//complex maze structure construction
+    }
+    //complex maze structure construction
     // vertical walls on left side
     for (int i = 4; i < 17; i++) {
         if(i==7){
             continue;
         }
         else{map[i][4] = wall;}
-    }// More vertical sections
+    }
     for (int i = 20; i < 39; i++) {
         map[i][4] = wall;
-    }// Horizontal walls
+    }
     for (int i = 42; i < 43; i++) {
         map[i][4] = wall;
     }
@@ -103,13 +69,13 @@ void initialMap(vector<vector<char> >& map) {
     }
     for (int i = 4; i < 44; i++) {
         map[16][i] = wall;
-    }// Right side maze structure
+    }
     for (int i = 47; i < 86; i++) {
-        if(i==56){ // Gap at column 56
+        if(i==56){
             continue;
         }
         else{map[4][i] = wall;}
-    } // Vertical chambers
+    }
     for (int i = 4; i < 17; i++) {
         map[i][43] = wall;
     }
@@ -118,7 +84,7 @@ void initialMap(vector<vector<char> >& map) {
     }
     for (int i = 4; i < 15; i++) {
         map[i][85] = wall;
-    } // Special structures
+    }
     for (int i = 0; i < 6; i++) {
         map[14][80 + i] = wall;
     }
@@ -199,13 +165,13 @@ void initialMap(vector<vector<char> >& map) {
     // validate key placement
     vector<pair<int, int>> forbidden = {{pacmanX, pacmanY}};
     int keys_placed = 0;
-    while (keys_placed < 3){
+    while (keys_placed < 3) {
         int x = rand() % (height - 10) +5;
         int y= rand() % (width - 10) +5 ; // avoid edges
         if (ValidPosition(x, y, map) &&
             none_of(forbidden.begin(), forbidden.end(), [x, y](auto p) {
             return abs(p.first - x) < 3 && abs(p.second -y) < 3;
-            })) {
+            })&&Noghost(x,y)) {
             map[x][y] = key;
             forbidden.emplace_back(x, y);
             keys_placed++;
@@ -213,6 +179,13 @@ void initialMap(vector<vector<char> >& map) {
     }
     // Ghost initialization
     for (auto& ghost : ghosts){
+        for (const auto& p : ghost.path){
+            if (!ValidPosition(p.first, p.second, map)){
+                endwin();
+                cout << "Error: Invalid ghost waypoint (" << p.first << "," << p.second << ")" << endl;
+                exit(1);
+            }
+        }
         if (!ValidPosition(ghost.x, ghost.y, map)){
             ghost.x = pacmanX + 5;
             ghost.y = pacmanY + 5;
@@ -222,7 +195,7 @@ void initialMap(vector<vector<char> >& map) {
     map[pacmanX][pacmanY] = 'P';
 }
 
-void drawMap( vector<vector<char>>& map) {
+void drawMap(vector<vector<char>>& map) { // renders the current game map to the screen using ncurses
     clear(); // Clear the screen using ncurses
     for (int i = 0; i < height; i++) {
         for (int j = 0; j < width; j++) {
@@ -230,14 +203,19 @@ void drawMap( vector<vector<char>>& map) {
         }
     }
     mvprintw(50,8,"%d $ left.",keyleft);
+    mvprintw(height +2, 1, "Press Q to quit");
     if(keyleft==0){
         mvprintw(51,8,"Door is open");
-        map[21][84]='D';    
+        map[21][84]='D';
     }
     refresh(); // Update the screen to show changes
 }
 
-void movePacman(vector<vector<char>>& map) {
+bool solvePuzzle(int keyNumber, const string& difficulty, int& score) { // starts the puzzle for a key, returns true if solved successfully and updates score
+    return startDecryptionGame(difficulty, score);
+}
+
+void movePacman(vector<vector<char>>& map, const string& difficulty) { // processes player input and moves Pacman on the map according to difficulty
     int newX = pacmanX, newY = pacmanY;
     int ch = getch();
     switch (ch) {
@@ -245,33 +223,43 @@ void movePacman(vector<vector<char>>& map) {
         case 's': case 'S': newX++; break;
         case 'a': case 'A': newY--; break;
         case 'd': case 'D': newY++; break;
+        case 'q': case 'Q': // new quit command
+            gameover = true;
+            return; // Immediate effect
         default: return;
     }
     // boundary checks
     if (newX < 0 || newX >= height || newY < 0 || newY >= width){
-        return; // ignore movement outisde the map
+        return; // ignore movement outside the map
     }
     if (map[newX][newY]=='D'){
         gameover=true;
+        pacmanX=newX;
+        pacmanY=newY; // for final result display
     }
     // Check for key collection
     if (map[newX][newY] == key){
-        // scoring system
-        score +=100;
-        keyleft --;
+        if (solvePuzzle(keyleft, difficulty, score)) {
+            
+            // scoring system moved to decryptionalgorithms.cpp
+            //score +=100;
+            keyleft --;
+            map[newX][newY]=rest;
+        }
     }
-    if (map[newX][newY] != wall) {
+    if (map[newX][newY] != wall && map[newX][newY] != key && map[newX][newY] != door) { // if not solved 3 puzzles, P will not be updated and key will still be there. if door, 'D' won't be replaced by 'P' for final result display
         map[pacmanX][pacmanY] = rest;
         pacmanX=newX;
         pacmanY=newY;
         map[pacmanX][pacmanY]='P';
     }
 }
-// Ghost movement
-void MoveGhost(Ghost& ghost, vector<vector<char>>& map){
+
+// Updated Ghost movement
+void MoveGhost(Ghost& ghost, vector<vector<char>>& map){ //moves a ghost along its path on the map, updating its position
     int original_x = ghost.x;
     int original_y = ghost.y;
-    char original_cell = map[original_x][original_y]; //store current cell
+    char original_cell = (map[original_x][original_y] == ghost.display) ? rest : map[original_x][original_y];
     
     auto target = ghost.path[ghost.current_target];
     int dx = target.first - ghost.x;
@@ -279,20 +267,39 @@ void MoveGhost(Ghost& ghost, vector<vector<char>>& map){
     int dy = target.second - ghost.y;
     dy = (dy > 0) ? 1 : ((dy < 0) ? -1 : 0);
     
-    if (ValidPosition(ghost.x + dx, ghost.y+dy, map)){
-        ghost.x +=dx;
+    if (ValidPosition(ghost.x + dx, ghost.y + dy, map)){
+        // Move to new position
+        ghost.x += dx;
         ghost.y += dy;
+        map[original_x][original_y] = original_cell;
+        map[ghost.x][ghost.y] = ghost.display;
+    } else {
+        // Collision with wall: move to previous waypoint
+        int prev_target = (ghost.current_target == 0) ? ghost.path.size() - 1 : ghost.current_target - 1;
+        ghost.current_target = prev_target;
+        // Update target for next iteration
+        target = ghost.path[ghost.current_target];
+        dx = target.first - ghost.x;
+        dx = (dx > 0) ? 1 : ((dx < 0) ? -1 : 0);
+        dy = target.second - ghost.y;
+        dy = (dy > 0) ? 1 : ((dy < 0) ? -1 : 0);
+        if (ValidPosition(ghost.x + dx, ghost.y + dy, map)){
+            ghost.x += dx;
+            ghost.y += dy;
+            map[original_x][original_y] = original_cell;
+            map[ghost.x][ghost.y] = ghost.display;
+        }
     }
+
+    
+    // Check if reached target waypoint
     if (ghost.x == target.first && ghost.y == target.second){
         ghost.current_target = (ghost.current_target + 1) % ghost.path.size();
     }
-    // update map only if position changed
-    if (original_x != ghost.x || original_y != ghost.y){
-        map[original_x][original_y] = original_cell;
-    }
-    map[ghost.x][ghost.y] = ghost.display;
+    // restore original cell including keys
 }
 
+/*
 int main() {
     srand(time(NULL));
     vector<vector<char> > map;
@@ -306,14 +313,13 @@ int main() {
     keypad(stdscr, TRUE); // enable special keys
     curs_set(0); //hide cursor
     
-
     // Game loop
     while (!gameover) {
         drawMap(map); // Redraw the map in each loop iteration
         movePacman(map); // handle input and movement
-        // immediate collision check after player movement 
+        // immediate collision check after player movement
         for (auto& ghost : ghosts){
-           MoveGhost(ghost, map);
+            MoveGhost(ghost, map);
         }
         // ghost movement and collision check
         for (auto& ghost : ghosts){
@@ -322,13 +328,11 @@ int main() {
                 break;
             }
         }
-        this_thread::sleep_for(chrono::milliseconds(10)); // control game speed
-        // ghost movement
-        
+        this_thread::sleep_for(chrono::milliseconds(50)); // Slower for visibility
     }
-    
     // Cleanup ncurses before exiting
     endwin(); // end ncurses
     cout << "Final Score: " << score << endl; //score display
     return 0;
 }
+*/

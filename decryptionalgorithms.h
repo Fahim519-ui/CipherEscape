@@ -24,9 +24,9 @@ extern map<string, map<string, vector<Question>>> atbashBank;
 extern map<string, map<string, vector<Question>>> morseBank;
 
 // Declare the function signatures
-bool startDecryptionGame();
-bool askQuestions(const map<string, map<string, vector<Question>>>& bank, const string& level, const string& type);
-string toLower(string s);
-void clearInputBuffer();
+bool startDecryptionGame(const string& difficulty, int& score); //start the decryption part of the game base on the difficulty level and updated score which is passed by reference
+bool askQuestions(const map<string, map<string, vector<Question>>>& bank, const string& level, const string& type); // print the questions and check the answers, the questions are selected from the question bank
+string toLower(string s); // convert string to lower case
+void clearInputBuffer(); // clear the input buffer
 
 #endif
