@@ -28,6 +28,11 @@ bool ValidPosition(int x, int y, const vector<vector<char> >& map){ // checks if
            y >= 0 && y < width &&
            (map[x][y] == rest || map[x][y] == door); // Allow movement through ' ', '$', 'D'
 }
+bool GhostValidPosition(int x, int y, const vector<vector<char>>& map){ // checks if position x y is within map bounds and walkable (space or door)
+    return x >= 0 && x < height &&
+           y >= 0 && y < width &&
+           (map[x][y] == rest || map[x][y] == door || map[x][y] == 'P'); // Allow movement through ' ', '$', 'D'
+}
 bool Noghost(int x,int y){ // checks if position x y is free from ghost patrol areas
     if(x>=3&&x<=18&&y>=3&&y<=45){
         return false;}
@@ -267,7 +272,7 @@ void MoveGhost(Ghost& ghost, vector<vector<char>>& map){ //moves a ghost along i
     int dy = target.second - ghost.y;
     dy = (dy > 0) ? 1 : ((dy < 0) ? -1 : 0);
     
-    if (ValidPosition(ghost.x + dx, ghost.y + dy, map)){
+    if (GhostValidPosition(ghost.x + dx, ghost.y + dy, map)){
         // Move to new position
         ghost.x += dx;
         ghost.y += dy;
@@ -283,7 +288,7 @@ void MoveGhost(Ghost& ghost, vector<vector<char>>& map){ //moves a ghost along i
         dx = (dx > 0) ? 1 : ((dx < 0) ? -1 : 0);
         dy = target.second - ghost.y;
         dy = (dy > 0) ? 1 : ((dy < 0) ? -1 : 0);
-        if (ValidPosition(ghost.x + dx, ghost.y + dy, map)){
+        if (GhostValidPosition(ghost.x + dx, ghost.y + dy, map)){
             ghost.x += dx;
             ghost.y += dy;
             map[original_x][original_y] = original_cell;
