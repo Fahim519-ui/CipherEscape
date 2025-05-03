@@ -6,7 +6,7 @@
 | ------------------------ | ---------- | ----------------------------------------------------------------------------------------- |
 | Chen Yu Wai (Coco)       | 3036391900 | Collaborated on decryption logic (`decryptionalgorithms.cpp`, `.decryptionalgorithms.h`) and integrated the main execution flow in `main.cpp` |
 | Fahim Ahmed              | 3036440622 | Developed the map system (`map.cpp`, `map.h`)                                             |
-| Fan Lingjun (Finn)       | 3026290132 | Helped develop the map system (`map.cpp`, `map.h`) and created the project video          |
+| Fan Lingjun (Finn)       | 3036290132 | Helped develop the map system (`map.cpp`, `map.h`) and created the project video          |
 | Ek-anankul Wirith (Inns) | 3036325391 | Worked on user interface components (`startscreen.cpp`, `startscreen.h`) and created `README.md` |
 | Khan Saleha              | 3036183729 | Worked on decryption logic (`decryptionalgorithms.cpp`, `decryptionalgorithms.h`) and integrated the main execution flow in `main.cpp` |
 
